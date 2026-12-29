@@ -1,3 +1,69 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F6F2EA;
+    color: #1E1B18;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F6F2EA;
+    background-image: radial-gradient(rgba(31, 75, 63, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@layer components {
+  .bb-input {
+    @apply w-full rounded-xl border border-sand bg-ivory px-3.5 py-2.5 text-sm text-espresso
+      placeholder:text-stone/60 transition duration-150
+      focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine/15;
+  }
+
+  .bb-input-error {
+    @apply border-terracotta focus:border-terracotta focus:ring-terracotta/20;
+  }
+
+  .bb-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-stone;
+  }
+
+  .bb-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-pine px-5 py-2.5
+      text-sm font-semibold text-ivory shadow-soft transition duration-150
+      hover:bg-pine-dark active:scale-[0.99]
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .bb-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-sand
+      bg-ivory px-5 py-2.5 text-sm font-semibold text-espresso transition duration-150
+      hover:border-pine/40 hover:bg-linen active:scale-[0.99]
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .bb-card {
+    @apply rounded-2xl border border-sand bg-ivory shadow-card;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toastIn 0.22s ease-out;
+}

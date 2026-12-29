@@ -1,5 +1,12 @@
 import jwt from 'jsonwebtoken';
 
 export const createToken = (userId) => {
-  return jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: '2d' });
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET is not defined in environment variables');
+  }
+
+  return jwt.sign({ userId }, secret, {
+    expiresIn: process.env.JWT_EXPIRES_IN || '2d',
+  });
 };

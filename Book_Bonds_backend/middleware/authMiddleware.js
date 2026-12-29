@@ -8,12 +8,35 @@ export const authenticate = (req, res, next) => {
   }
 
   const token = authHeader.split(' ')[1];
+  const secret = process.env.JWT_SECRET;
+
+  if (!secret) {
+    return res.status(500).json({ message: 'Server configuration error.' });
+  }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.userId = decoded.userId; // Attach userId to request
+    const decoded = jwt.verify(token, secret);
+    req.userId = decoded.userId;
     next();
-  } catch (err) {
-    res.status(401).json({ message: 'Invalid or expired token' });
+  } catch {
+    return res.status(401).json({ message: 'Invalid or expired token.' });
   }
+};
+
+export const optionalAuth = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  const secret = process.env.JWT_SECRET;
+
+  if (!authHeader || !authHeader.startsWith('Bearer ') || !secret) {
+    return next();
+  }
+
+  try {
+    const decoded = jwt.verify(authHeader.split(' ')[1], secret);
+    req.userId = decoded.userId;
+  } catch {
+    // Ignore invalid token for optional auth routes
+  }
+
+  return next();
 };
